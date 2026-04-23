@@ -1,0 +1,49 @@
+#include <iostream>
+#include <Windows.h>
+using namespace std;
+int main() {
+	SetConsoleCP(1251);
+	SetConsoleOutputCP(1251);
+	const int SIZE = 3;
+	const int SIZE2 = 4;
+
+	int arrey[SIZE][SIZE2]{
+		{43, 62, 77, 55},
+		{78, 24, 18, 442},
+		{7, 209, 1833, 187},
+	};
+	int position[SIZE][SIZE2]{
+		{ 0, 0, 0, 0},
+		{ 0, 0, 0, 0},
+		{ 0, 0, 0, 0},
+	};
+
+	bool end;
+	int asd = 0;
+
+	for (int i = 0; i < SIZE; i++) {
+		for (int j = 0; j < SIZE2; j++) {
+			for (int a = 0; a < SIZE; a++) {
+				for (int b = 0; b < SIZE2; b++) {
+					if (arrey[i][j] < arrey[a][b]) {
+						position[a][b]++;
+					}
+				}
+			}
+		}  // for внутри
+	} //for
+
+	for (int i = 0; i < SIZE * SIZE2; i++) {
+		asd = 0;
+		end = true;
+		for (int j = 0; j < SIZE; j++) {
+			while (end) {
+				if (position[j][asd] == i) {
+					cout << arrey[j][asd] << endl;
+					end = false;
+				} // if
+				asd++;
+			} // while
+		} // for
+	} // for
+}//main
